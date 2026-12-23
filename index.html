@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<script>
+/* Clase "js": todo estado oculto inicial vive bajo html.js. Si script.js no arranca en 3.5 s, se retira y la página queda completa y estática. */
+(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){if(!r.classList.contains('ready'))r.classList.remove('js','loading');},3500);})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIAJEM | Consultoría de impacto ambiental y jurídica en México</title>
+<meta name="description" content="Consultoría de impacto ambiental y asesoría jurídica en México: MIA, cambio de uso de suelo, agua, residuos, emisiones, derecho de vía y gestoría ante SEMARNAT, SCT y CONAGUA.">
+<meta name="theme-color" content="#07170C">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="CIAJEM">
+<meta property="og:title" content="CIAJEM | Consultoría de impacto ambiental y jurídica en México">
+<meta property="og:description" content="Abogados, biólogos, ingenieros y oceanógrafos en un solo equipo para llevar su obra de la idea a la autorización ambiental.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/logo-192.png">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "CIAJEM",
+  "alternateName": "CIAJEM S.A. de C.V. Consultoría de Impacto Ambiental, Jurídica Especializada Mundial",
+  "description": "Consultoría de impacto ambiental y asesoría jurídica especializada: MIA, cambio de uso de suelo, agua, residuos, emisiones, derecho de vía, proyectos ejecutivos y gestoría ante autoridades.",
+  "image": "assets/logo.png",
+  "email": "ciajem.consultora@gmail.com",
+  "telephone": "+52 55 5154 4338",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Eje Central 486, Nonoalco Tlatelolco, Edif. Xicoténcatl, oficina 5",
+    "addressLocality": "Ciudad de México",
+    "addressCountry": "MX"
+  },
+  "areaServed": "México",
+  "sameAs": ["https://www.facebook.com/CIAJEMconsultoria"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ============ CARGADOR ============ -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Cargando CIAJEM">
+  <svg class="loader__topo" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#A9D77F" stroke-width=".8" opacity=".14">
+      <path d="M-20 80 C60 40 120 120 200 80 S340 40 420 90"/>
+      <path d="M-20 120 C60 80 120 160 200 120 S340 80 420 130"/>
+      <path d="M-20 160 C60 120 120 200 200 160 S340 120 420 170"/>
+      <path d="M-20 200 C60 160 120 240 200 200 S340 160 420 210"/>
+      <path d="M-20 240 C60 200 120 280 200 240 S340 200 420 250"/>
+      <path d="M-20 280 C60 240 120 320 200 280 S340 240 420 290"/>
+      <path d="M-20 320 C60 280 120 360 200 320 S340 280 420 330"/>
+    </g>
+  </svg>
+  <div class="loader__veil" id="loaderVeil"></div>
+  <div class="loader__box">
+    <div class="loader__ring">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(238,243,230,.12)" stroke-width="2"/>
+        <circle id="loaderArc" cx="70" cy="70" r="64" fill="none" stroke="#6DB33F" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 70 70)"/>
+      </svg>
+      <img src="assets/logo-192.png" alt="" width="96" height="96">
+    </div>
+    <p class="loader__count"><span id="loaderNum">000</span> %</p>
+    <p class="loader__msg" id="loaderMsg">Midiendo el territorio…</p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ ENCABEZADO ============ -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="#inicio" aria-label="CIAJEM, ir al inicio">
+      <img src="assets/logo-192.png" alt="" width="40" height="40">
+      <span>CIAJEM</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Principal">
+      <a href="#servicios" data-nav>Servicios</a>
+      <a href="#proceso" data-nav>Proceso</a>
+      <a href="#equipo" data-nav>Equipo</a>
+      <a href="#presencia" data-nav>Presencia</a>
+      <a href="#contacto" data-nav>Contacto</a>
+    </nav>
+    <a class="btn btn--sm btn--coral hdr__cta" href="#contacto" data-magnetic>Hablemos de mi proyecto</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a href="#servicios" style="--d:.05s">Servicios</a>
+    <a href="#proceso" style="--d:.1s">Proceso</a>
+    <a href="#equipo" style="--d:.15s">Equipo</a>
+    <a href="#presencia" style="--d:.2s">Presencia</a>
+    <a href="#contacto" style="--d:.25s">Contacto</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--coral" href="#contacto">Hablemos de mi proyecto</a>
+    <a class="menu__tel" href="tel:+525551544338">55 5154 4338</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <canvas class="hero__cv hero__cv--a" id="contornos" aria-hidden="true"></canvas>
+  <canvas class="hero__cv hero__cv--b" id="esporas" aria-hidden="true"></canvas>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__grid">
+    <div class="hero__visual">
+      <div class="medallon" id="medallon">
+        <div class="med__radar" aria-hidden="true"></div>
+        <span class="med__wave" aria-hidden="true"></span>
+        <span class="med__wave" style="--wd:1s" aria-hidden="true"></span>
+        <span class="med__wave" style="--wd:2s" aria-hidden="true"></span>
+        <div class="ring ring--a" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="192" fill="none" stroke="#A9D77F" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="14 10"/></svg></div>
+        <div class="ring ring--b" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="178" fill="none" stroke="#E1823F" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 12"/></svg></div>
+        <div class="ring ring--c" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="162" fill="none" stroke="#EEF3E6" stroke-opacity=".5" stroke-width="10" stroke-dasharray="1.2 16.2"/></svg></div>
+        <div class="ring ring--t" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <defs><path id="circTxt" d="M200,200 m-146,0 a146,146 0 1,1 292,0 a146,146 0 1,1 -292,0"/></defs>
+            <text fill="#B7C7B5" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="2"><textPath href="#circTxt" textLength="900" lengthAdjust="spacing">CONSULTORÍA DE IMPACTO AMBIENTAL ✦ JURÍDICA ESPECIALIZADA MUNDIAL ✦</textPath></text>
+          </svg>
+        </div>
+        <div class="med__logo" id="medLogo">
+          <img src="assets/logo.png" alt="Logotipo de CIAJEM: ajolote rosa sobre una balanza dentro de un anillo verde" width="474" height="474" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__text">
+      <p class="eyebrow">Consultoría de impacto ambiental · Jurídica especializada mundial</p>
+      <h1 id="h1">
+        <span class="w"><span>Proyectos</span></span>
+        <span class="w"><span>que</span></span>
+        <span class="w"><span>el</span></span>
+        <span class="w"><span>territorio</span></span>
+        <span class="w"><span>y</span></span>
+        <span class="w"><span>la</span></span>
+        <span class="w"><span>ley</span></span>
+        <span class="w w--em"><span><em>aprueban<svg class="scribble" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C40 3, 70 16, 110 8 S180 4, 217 10"/></svg></em>.</span></span>
+      </h1>
+      <p class="hero__sub">Abogados, biólogos, ingenieros y oceanógrafos en un solo equipo para llevar su obra de la idea a la autorización: impacto ambiental, cambio de uso de suelo, agua, residuos y defensa legal en todo el territorio nacional.</p>
+      <div class="hero__cta">
+        <a class="btn btn--coral btn--lg" href="#contacto" data-magnetic>Quiero revisar mi proyecto <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--glass btn--lg" href="#proceso" data-magnetic>Ver cómo trabajamos</a>
+      </div>
+    </div>
+
+    <ul class="hero__fichas" aria-label="Frentes de trabajo">
+      <li class="ficha" style="--fd:0s"><i class="dot" aria-hidden="true"></i><b>MIA</b><span>Impacto Ambiental</span></li>
+      <li class="ficha" style="--fd:-1.4s"><i class="dot" aria-hidden="true"></i><b>ETJ</b><span>Cambio de uso de suelo</span></li>
+      <li class="ficha" style="--fd:-2.8s"><i class="dot" aria-hidden="true"></i><b>Agua</b><span>Concesiones y descargas</span></li>
+      <li class="ficha" style="--fd:-4.2s"><i class="dot" aria-hidden="true"></i><b>Defensa legal</b><span>Ante la autoridad</span></li>
+    </ul>
+  </div>
+
+  <a class="scrollhint" href="#nosotros" aria-label="Desplácese hacia el contenido"><span>Desplácese</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ============ MARQUESINA ============ -->
+<section class="cinta" aria-label="Autoridades y especialidades">
+  <div class="cinta__row" aria-hidden="false">
+    <div class="cinta__track">
+      <ul class="cinta__list">
+        <li class="cinta__tag">TRÁMITES ANTE</li><li>SEMARNAT</li><li>SCT</li><li>CONAGUA</li><li>SEDEMA</li><li>COFEPRIS</li><li>PROFEPA</li><li>STPS</li><li>INDAABIN</li>
+      </ul>
+      <ul class="cinta__list" aria-hidden="true">
+        <li class="cinta__tag">TRÁMITES ANTE</li><li>SEMARNAT</li><li>SCT</li><li>CONAGUA</li><li>SEDEMA</li><li>COFEPRIS</li><li>PROFEPA</li><li>STPS</li><li>INDAABIN</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cinta__row cinta__row--rev">
+    <div class="cinta__track">
+      <ul class="cinta__list cinta__list--it">
+        <li>Topografía</li><li>Batimetría</li><li>Hidrología</li><li>Geología</li><li>Geotecnia</li><li>Oceanografía</li><li>Limnología</li><li>Geofísica</li><li>Mecánica de suelos</li><li>Reforestación</li><li>Biorremediación de playas</li><li>Análisis de aguas</li>
+      </ul>
+      <ul class="cinta__list cinta__list--it" aria-hidden="true">
+        <li>Topografía</li><li>Batimetría</li><li>Hidrología</li><li>Geología</li><li>Geotecnia</li><li>Oceanografía</li><li>Limnología</li><li>Geofísica</li><li>Mecánica de suelos</li><li>Reforestación</li><li>Biorremediación de playas</li><li>Análisis de aguas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="sec sec--paper" id="nosotros" aria-labelledby="t-manifiesto">
+  <div class="manifiesto" id="manifiesto">
+    <div class="manifiesto__pin">
+      <div class="wrap">
+        <p class="label"><b>01</b> / MANIFIESTO</p>
+        <h2 id="t-manifiesto" class="manifiesto__txt" data-split>Una obra no empieza con la primera piedra. Empieza con el <em class="k-permiso">permiso</em> que el territorio, la ley y la autoridad ambiental le dan. En CIAJEM la <em class="k-verde">ciencia</em> y el <em class="k-verde">derecho</em> trabajan en la misma mesa para que ese permiso llegue completo, sustentado y a tiempo.</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="pilares">
+      <li class="pilar reveal" style="--d:0s">
+        <svg class="draw" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 52 L28 20 L40 40 L52 14"/><path pathLength="1" d="M10 56 H54"/><circle pathLength="1" cx="28" cy="20" r="4"/><circle pathLength="1" cx="52" cy="14" r="4"/></svg>
+        <h3>Técnica que se sostiene</h3>
+        <p>Estudios de campo, laboratorio y gabinete elaborados con rigor técnico en cada disciplina.</p>
+      </li>
+      <li class="pilar reveal" style="--d:.12s">
+        <svg class="draw" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M32 8 V54"/><path pathLength="1" d="M14 16 H50"/><path pathLength="1" d="M14 16 L6 34 H22 Z"/><path pathLength="1" d="M50 16 L42 34 H58 Z"/><path pathLength="1" d="M20 56 H44"/></svg>
+        <h3>Derecho que respalda</h3>
+        <p>Cada trámite se integra con criterio jurídico para cumplir los requisitos que la autoridad exige.</p>
+      </li>
+      <li class="pilar reveal" style="--d:.24s">
+        <svg class="draw" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="32" cy="32" r="22"/><path pathLength="1" d="M20 33 L29 42 L45 23"/></svg>
+        <h3>Trámite que avanza</h3>
+        <p>Presentamos, damos seguimiento y cabildeamos ante SEMARNAT, SCT, CONAGUA y más.</p>
+      </li>
+    </ul>
+    <p class="center reveal"><a class="btn btn--green btn--lg" href="#contacto" data-magnetic>Quiero que revisen mi caso <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="sec sec--paper sec--serv" id="servicios" aria-labelledby="t-serv">
+  <div class="wrap">
+    <p class="label reveal"><b>02</b> / SERVICIOS</p>
+    <h2 id="t-serv" class="h2 reveal">Cuatro frentes. <em>Un solo expediente.</em></h2>
+  </div>
+
+  <div class="cartas" id="cartas">
+    <!-- 1 -->
+    <article class="carta carta--1" id="serv-ambiental" aria-labelledby="c1">
+      <div class="carta__in">
+        <div class="carta__txt">
+          <p class="num">01</p>
+          <h3 id="c1">Asesoría ambiental</h3>
+          <p class="carta__p">Evaluamos el impacto de su obra y logramos que cumpla la ley desde el primer estudio.</p>
+          <ul class="chips">
+            <li>MIA, ETJ y DTU en todas sus modalidades</li><li>Respuesta a resolutivos</li><li>Cambio de uso de suelo</li><li>Emisiones a la atmósfera</li><li>Manejo integral de residuos</li><li>Agua: permisos, títulos y concesiones</li>
+          </ul>
+          <a class="minilink" href="#contacto">Cotizar este servicio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="carta__vis vis--foto vis--1">
+          <img src="https://images.pexels.com/photos/11850540/pexels-photo-11850540.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Meandro de un río atravesando la selva vista desde el aire" width="1400" height="933" loading="lazy" decoding="async" style="object-position:50% 45%" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="carta carta--2" id="serv-juridica" aria-labelledby="c2">
+      <div class="carta__in">
+        <div class="carta__txt">
+          <p class="num">02</p>
+          <h3 id="c2">Asesoría jurídica</h3>
+          <p class="carta__p">Representamos y defendemos su proyecto ante cualquier autoridad ambiental o judicial, municipal, estatal o federal.</p>
+          <ul class="chips">
+            <li>Defensa en materia ambiental, administrativa, civil o penal</li><li>Liberación de derecho de vía</li><li>Delimitación de predios y cabildeo</li><li>Convenios y valuación</li><li>Gestión ante INDAABIN</li><li>Escrituración o expropiación</li>
+          </ul>
+          <a class="minilink" href="#contacto">Cotizar este servicio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="carta__vis vis--balanza" aria-hidden="true">
+          <svg viewBox="0 0 240 240" class="balanza">
+            <defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#2E6B1F"/><stop offset="1" stop-color="#6DB33F"/></linearGradient></defs>
+            <g fill="none" stroke="url(#gb)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M120 40 V196"/><path d="M80 204 H160"/><path d="M96 204 L120 188 L144 204"/>
+              <g class="beam">
+                <path d="M40 66 H200" stroke="#2E6B1F"/><circle cx="120" cy="40" r="7" fill="#E1823F" stroke="none"/>
+                <g class="pan pan--l"><path d="M40 66 L22 118 H58 Z"/><path d="M16 118 Q40 144 64 118" stroke="#E1823F"/></g>
+                <g class="pan pan--r"><path d="M200 66 L182 118 H218 Z"/><path d="M176 118 Q200 144 224 118" stroke="#E1823F"/></g>
+              </g>
+            </g>
+            <g fill="#E1823F"><circle class="pt" cx="60" cy="40" r="2.5" style="--pd:0s"/><circle class="pt" cx="190" cy="30" r="2" style="--pd:-1.2s"/><circle class="pt" cx="30" cy="190" r="2" style="--pd:-2.4s"/><circle class="pt" cx="205" cy="180" r="3" style="--pd:-3.6s"/><circle class="pt" cx="120" cy="228" r="2" style="--pd:-4.8s"/></g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="carta carta--3" id="serv-proyectos" aria-labelledby="c3">
+      <div class="carta__in">
+        <div class="carta__txt">
+          <p class="num">03</p>
+          <h3 id="c3">Proyectos ejecutivos</h3>
+          <p class="carta__p">Estudios técnicos para proyectos carreteros, forestales, industriales, agrícolas, petroleros, mineros, portuarios, de vivienda y turísticos.</p>
+          <ul class="chips chips--sm">
+            <li>Topografía</li><li>Biorremediación de playas</li><li>Geotecnia</li><li>Ingeniería</li><li>Limnología</li><li>Oceanografía</li><li>Batimetría</li><li>Hidrología</li><li>Geología</li><li>Mecánica de suelos</li><li>Geofísica</li><li>Forestal</li><li>Reforestación</li><li>Memorias de cálculo</li><li>Análisis fisicoquímicos</li><li>Análisis biológicos y microbiológicos</li><li>Análisis de aguas</li>
+          </ul>
+          <a class="minilink" href="#contacto">Cotizar este servicio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="carta__vis vis--foto vis--3">
+          <img src="https://images.pexels.com/photos/31633017/pexels-photo-31633017.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Oleaje turquesa llegando a una costa vista desde el aire" width="1400" height="933" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <svg class="batim" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#A9D77F" stroke-width="1.2">
+              <path d="M-10 60 C80 20 160 100 260 60 S390 30 420 70"/>
+              <path d="M-10 100 C80 60 160 140 260 100 S390 70 420 110"/>
+              <path d="M-10 140 C80 100 160 180 260 140 S390 110 420 150"/>
+              <path d="M-10 180 C80 140 160 220 260 180 S390 150 420 190"/>
+              <path d="M-10 220 C80 180 160 260 260 220 S390 190 420 230"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="carta carta--4" id="serv-gestoria" aria-labelledby="c4">
+      <div class="carta__in">
+        <div class="carta__txt">
+          <p class="num">04</p>
+          <h3 id="c4">Gestoría</h3>
+          <p class="carta__p">Todo tipo de trámites ambientales, federales, estatales y municipales, ante SEMARNAT, SCT, CONAGUA, SEDEMA, COFEPRIS, PROFEPA y STPS.</p>
+          <ul class="chips">
+            <li>SEMARNAT</li><li>SCT</li><li>CONAGUA</li><li>SEDEMA</li><li>COFEPRIS</li><li>PROFEPA</li><li>STPS</li>
+          </ul>
+          <a class="minilink" href="#contacto">Cotizar este servicio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="carta__vis vis--sello" aria-hidden="true">
+          <svg viewBox="0 0 300 300" class="sello">
+            <defs><path id="selloP" d="M150,150 m-108,0 a108,108 0 1,1 216,0 a108,108 0 1,1 -216,0"/></defs>
+            <g class="sello__spin">
+              <circle cx="150" cy="150" r="136" fill="none" stroke="#2E6B1F" stroke-width="1.4" stroke-dasharray="3 7"/>
+              <text font-family="JetBrains Mono, monospace" font-size="13" fill="#2E6B1F" letter-spacing="3"><textPath href="#selloP" textLength="670" lengthAdjust="spacing">TRÁMITE · AUTORIZACIÓN · SEMARNAT · SCT · CONAGUA · SEDEMA · COFEPRIS · PROFEPA · STPS ·</textPath></text>
+            </g>
+            <circle cx="150" cy="150" r="78" fill="#F6F4EC" stroke="#E1823F" stroke-width="2"/>
+            <path d="M118 152 L142 176 L186 124" fill="none" stroke="#2E6B1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <p class="center reveal"><a class="btn btn--green btn--lg" href="#contacto" data-magnetic>Quiero mi diagnóstico ambiental <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ LA IMAGEN QUE SE ABRE ============ -->
+<section class="abre" id="territorio" aria-labelledby="t-abre">
+  <div class="abre__frame">
+    <div class="abre__foto" id="abreFoto">
+      <img src="https://images.pexels.com/photos/461844/pexels-photo-461844.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Vista aérea de una carretera que atraviesa un bosque" width="1200" height="1600" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      <div class="abre__velo"></div>
+    </div>
+    <p class="label label--light abre__label"><b>03</b> / TERRITORIO</p>
+    <h2 class="abre__txt" id="t-abre">
+      <span class="abre__t abre__t1 on">Cuando una obra cruza el bosque, el río o la costa…</span>
+      <span class="abre__t abre__t2">…necesita un expediente que <em>resista</em> a la autoridad, a la comunidad y al tiempo.</span>
+    </h2>
+    <div class="abre__bottom" id="abreBottom">
+      <ul class="stats">
+        <li><b><span data-count="7">7</span></b><span>autoridades ante las que gestionamos trámites</span></li>
+        <li><b><span data-count="17">17</span></b><span>especialidades técnicas</span></li>
+        <li><b><span data-count="10">10</span></b><span>localidades con proyectos para la SCT</span></li>
+        <li><b><span data-count="9" data-suffix="+">9+</span></b><span>disciplinas en un mismo equipo</span></li>
+      </ul>
+      <a class="btn btn--coral btn--lg" href="#contacto" data-magnetic>Mi obra también merece certeza <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DICCIONARIO DEL TRÁMITE ============ -->
+<section class="sec sec--paper" id="tramites" aria-labelledby="t-tram">
+  <div class="wrap">
+    <p class="label reveal"><b>04</b> / TRÁMITES</p>
+    <h2 id="t-tram" class="h2 reveal">El lenguaje del trámite, <em>explicado sin enredos.</em></h2>
+    <p class="lead reveal">Toque cualquier sigla y le explicamos, en pocas palabras, qué hacemos por usted.</p>
+
+    <div class="tiles" id="tiles">
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="MIA" data-n="Manifestación de Impacto Ambiental" data-d="Elaboración, presentación y cabildeo de MIA en sus diversas modalidades, en todo el territorio nacional.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 40 L18 14 L28 30 L34 22 L42 40 Z"/><path pathLength="1" d="M4 44 H44"/></svg>
+        <span class="tile__s">MIA</span><span class="tile__n">Manifestación de Impacto Ambiental</span>
+        <span class="tile__d">Elaboración, presentación y cabildeo de MIA en sus diversas modalidades, en todo el territorio nacional.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="ETJ" data-n="Estudio Técnico Justificativo" data-d="Solicitudes y estudios técnicos para el cambio de uso de suelo en terrenos forestales, con presentación y cabildeo.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 6 C34 14 38 22 24 32 C10 22 14 14 24 6 Z"/><path pathLength="1" d="M24 32 V44"/></svg>
+        <span class="tile__s">ETJ</span><span class="tile__n">Estudio Técnico Justificativo</span>
+        <span class="tile__d">Solicitudes y estudios técnicos para el cambio de uso de suelo en terrenos forestales, con presentación y cabildeo.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="DTU" data-n="Documento Técnico Unificado" data-d="Lo elaboramos y presentamos junto con sus MIA y ETJ.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 6 H30 L38 14 V42 H12 Z"/><path pathLength="1" d="M30 6 V14 H38"/><path pathLength="1" d="M18 24 H32 M18 31 H32"/></svg>
+        <span class="tile__s">DTU</span><span class="tile__n">Documento Técnico Unificado</span>
+        <span class="tile__d">Lo elaboramos y presentamos junto con sus MIA y ETJ.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="Resolutivos" data-n="Respuesta a la autoridad" data-d="Respondemos a los resolutivos de la autoridad para destrabar su proyecto.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M8 24 H34"/><path pathLength="1" d="M26 14 L38 24 L26 34"/><path pathLength="1" d="M8 10 V38"/></svg>
+        <span class="tile__s">Resolutivos</span><span class="tile__n">Respuesta a la autoridad</span>
+        <span class="tile__d">Respondemos a los resolutivos de la autoridad para destrabar su proyecto.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="Uso de suelo" data-n="Cambio de uso de suelo" data-d="Aseguramos el cumplimiento legal de su proyecto en materia de cambio de uso de suelo.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 20 L24 8 L44 20 L24 32 Z"/><path pathLength="1" d="M4 28 L24 40 L44 28"/></svg>
+        <span class="tile__s">Uso de suelo</span><span class="tile__n">Cambio de uso de suelo</span>
+        <span class="tile__d">Aseguramos el cumplimiento legal de su proyecto en materia de cambio de uso de suelo.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="Atmósfera" data-n="Emisiones a la atmósfera" data-d="Permisos y licencias de emisiones, o la regularización de las existentes.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 30 C4 30 4 20 12 20 C14 10 30 10 32 20 C42 20 42 32 32 32 H10"/><path pathLength="1" d="M16 40 H36"/></svg>
+        <span class="tile__s">Atmósfera</span><span class="tile__n">Emisiones a la atmósfera</span>
+        <span class="tile__d">Permisos y licencias de emisiones, o la regularización de las existentes.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="Residuos" data-n="Manejo integral de residuos" data-d="Permisos y autorizaciones para un manejo integral y ambientalmente adecuado.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 14 H38"/><path pathLength="1" d="M18 14 V8 H30 V14"/><path pathLength="1" d="M13 14 L15 42 H33 L35 14"/><path pathLength="1" d="M20 22 V34 M28 22 V34"/></svg>
+        <span class="tile__s">Residuos</span><span class="tile__n">Manejo integral de residuos</span>
+        <span class="tile__d">Permisos y autorizaciones para un manejo integral y ambientalmente adecuado.</span>
+      </button>
+      <button class="tile" type="button" aria-expanded="false" aria-controls="tramPanel" data-t="Agua" data-n="Permisos, títulos y concesiones" data-d="Permisos, títulos y concesiones; derechos y obligaciones ante las autoridades.">
+        <svg class="tile__g" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 6 C34 20 38 26 38 31 A14 14 0 0 1 10 31 C10 26 14 20 24 6 Z"/><path pathLength="1" d="M17 32 C18 37 22 39 26 39"/></svg>
+        <span class="tile__s">Agua</span><span class="tile__n">Permisos, títulos y concesiones</span>
+        <span class="tile__d">Permisos, títulos y concesiones; derechos y obligaciones ante las autoridades.</span>
+      </button>
+      <div class="tpanel" id="tramPanel" role="region" aria-live="polite" aria-label="Detalle del trámite">
+        <div class="tpanel__in"><div class="tpanel__box"><p class="tpanel__n"></p><h3 class="tpanel__t"></h3><p class="tpanel__d"></p><a class="minilink" href="#contacto">Consultar este trámite <span aria-hidden="true">→</span></a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="proc" id="proceso" aria-labelledby="t-proc">
+  <div class="proc__frame">
+    <div class="wrap proc__head">
+      <p class="label label--light"><b>05</b> / PROCESO</p>
+      <h2 id="t-proc" class="h2 h2--light">De la primera visita <em>a la resolución.</em></h2>
+    </div>
+    <div class="proc__view">
+      <div class="proc__vline" aria-hidden="true"><i id="procVFill"></i></div>
+      <ol class="proc__track" id="procTrack">
+        <li class="paso reveal"><span class="paso__n" aria-hidden="true">01</span><h3>Diagnóstico del proyecto</h3><p>Revisamos su obra, su predio y su calendario para saber qué permisos exige y en qué orden.</p></li>
+        <li class="paso reveal"><span class="paso__n" aria-hidden="true">02</span><h3>Estudios y proyecto técnico</h3><p>Biólogos, ingenieros, geógrafos y oceanógrafos levantan la información de campo y laboratorio.</p></li>
+        <li class="paso reveal"><span class="paso__n" aria-hidden="true">03</span><h3>Integración jurídico-ambiental</h3><p>Los abogados convierten el estudio en un expediente que cumple cada requisito de la ley.</p></li>
+        <li class="paso reveal"><span class="paso__n" aria-hidden="true">04</span><h3>Presentación y cabildeo</h3><p>Ingresamos y damos seguimiento ante SEMARNAT, SCT, CONAGUA y las demás autoridades.</p></li>
+        <li class="paso reveal"><span class="paso__n" aria-hidden="true">05</span><h3>Resolutivo y cumplimiento</h3><p>Respondemos resolutivos y le ayudamos a cumplir sus obligaciones para que su obra siga en pie.</p></li>
+        <li class="paso paso--cta reveal"><p class="paso__q">¿Su obra ya está en alguna de estas etapas?</p><a class="btn btn--coral btn--lg" href="#contacto" data-magnetic>Estoy listo para empezar <span class="arr" aria-hidden="true">→</span></a></li>
+      </ol>
+    </div>
+    <div class="proc__rail" aria-hidden="true"><div class="proc__line"><i id="procHFill"></i></div><img id="procLogo" src="assets/logo-192.png" alt="" width="44" height="44"></div>
+  </div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section class="sec sec--paper" id="equipo" aria-labelledby="t-eq">
+  <div class="wrap">
+    <p class="label reveal"><b>06</b> / EQUIPO</p>
+    <h2 id="t-eq" class="h2 reveal">Dos doctores. Dos disciplinas. <em>Un solo expediente.</em></h2>
+
+    <div class="duo" id="duo">
+      <div class="card3d card3d--l">
+        <div class="card3d__in" tabindex="0" role="group" aria-label="Dr. Jorge Arturo Contreras Pérez, Dirección General. Gire la tarjeta para ver su formación.">
+          <div class="face face--front face--jc">
+            <svg class="face__bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#6DB33F" stroke-opacity=".35" stroke-width="1.4"><path d="M150 60 V340"/><path d="M70 100 H230"/><path d="M70 100 L40 190 H100 Z"/><path d="M230 100 L200 190 H260 Z"/><path d="M100 350 H200"/><path d="M0 250 H300 M0 280 H300 M0 310 H300" stroke-opacity=".15"/></g></svg>
+            <span class="mono-g" aria-hidden="true">JC</span>
+            <div class="face__cap"><h3>Dr. Jorge Arturo Contreras Pérez</h3><p>Dirección General</p></div>
+            <span class="face__hint" aria-hidden="true">Ver formación ↻</span>
+          </div>
+          <div class="face face--back">
+            <p class="mono">FORMACIÓN</p>
+            <ul><li>Licenciatura en Derecho</li><li>Maestría en Amparo</li><li>Doctorado en Derecho Constitucional</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo__link" aria-hidden="true"><i class="duo__line"></i><i class="duo__node"></i></div>
+
+      <div class="card3d card3d--r">
+        <div class="card3d__in" tabindex="0" role="group" aria-label="Dra. Rosa Trinidad Tiburcio López, Dirección Operativa. Gire la tarjeta para ver su formación.">
+          <div class="face face--front face--rt">
+            <svg class="face__bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#E1823F" stroke-opacity=".4" stroke-width="1.4"><path d="M0 300 C50 270 90 330 150 300 S250 270 300 300"/><path d="M0 330 C50 300 90 360 150 330 S250 300 300 330"/><path d="M0 360 C50 330 90 390 150 360 S250 330 300 360"/><path d="M150 60 C190 100 200 140 150 190 C100 140 110 100 150 60 Z"/><path d="M150 190 V250"/></g></svg>
+            <span class="mono-g" aria-hidden="true">RT</span>
+            <div class="face__cap"><h3>Dra. Rosa Trinidad Tiburcio López</h3><p>Dirección Operativa</p></div>
+            <span class="face__hint" aria-hidden="true">Ver formación ↻</span>
+          </div>
+          <div class="face face--back">
+            <p class="mono">FORMACIÓN</p>
+            <ul><li>Licenciatura en Biología</li><li>Maestría en Ciencias del Mar y Limnología</li><li>Doctorado en Ciencias Biológicas (oceanografía, procesos fisicoquímicos de mesoescala en el Cañón de Campeche)</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="chips chips--center reveal" aria-label="Disciplinas del equipo">
+      <li>Abogados</li><li>Biólogos</li><li>Ingenieros</li><li>Geógrafos</li><li>Forestales</li><li>Topógrafos</li><li>Climatólogos</li><li>Hidrobiólogos</li><li>Oceanógrafos</li>
+    </ul>
+
+    <div class="mv">
+      <blockquote class="mv__c reveal" data-reveal="left"><span class="mv__q" aria-hidden="true">“</span><h3>Misión</h3><p>Brindar asesoría estratégica de calidad técnica y jurídica para que nuestros clientes tengan seguridad ambiental en su inversión, en cualquier etapa de su proyecto.</p></blockquote>
+      <blockquote class="mv__c reveal" data-reveal="right"><span class="mv__q" aria-hidden="true">“</span><h3>Visión</h3><p>Ser la consultoría líder en materia legal ambiental en el país, a la vanguardia con sus homólogos en el mundo, marcando la tendencia jurídico-ambiental.</p></blockquote>
+    </div>
+    <p class="center reveal"><a class="btn btn--green" href="#contacto" data-magnetic>Quiero hablar con el equipo <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ PRESENCIA ============ -->
+<section class="sec sec--dark" id="presencia" aria-labelledby="t-pres">
+  <div class="wrap">
+    <p class="label label--light reveal"><b>07</b> / PRESENCIA</p>
+    <h2 id="t-pres" class="h2 h2--light reveal">De Baja California a Yucatán: <em>expedientes que ya caminan.</em></h2>
+
+    <div class="pres">
+      <div class="pres__mapcol">
+        <figure class="map reveal" data-reveal="fade" id="map" aria-label="Mapa esquemático de México con proyectos de CIAJEM">
+          <svg id="mapSvg" viewBox="0 0 640 380" role="img" aria-label="Mapa esquemático de México con arcos desde la Ciudad de México hacia los lugares con proyectos"></svg>
+          <figcaption class="mono map__cap">Mapa esquemático. Selección de proyectos del currículum empresarial.</figcaption>
+        </figure>
+      </div>
+      <ol class="pres__list" id="presList">
+        <li class="pitem" data-node="tijuana"><h3>Tijuana–Ensenada, B.C.</h3><p>MIA regional del libramiento, biorremediación y reubicación de especies (SCT).</p></li>
+        <li class="pitem" data-node="vallarta"><h3>Puerto Vallarta, Jal.</h3><p>MIA regional del libramiento Puerto Vallarta–Aeropuerto.</p></li>
+        <li class="pitem" data-node="sonora"><h3>Costera Sonora</h3><p>MIA regional Hermosillo–Bahía de Kino y Puerto Libertad (SCT).</p></li>
+        <li class="pitem" data-node="tamazula"><h3>Tamazula, Dgo.</h3><p>MIA de los puentes «Los Herrera» y «Champotan».</p></li>
+        <li class="pitem" data-node="comitan"><h3>Trinitaria–Comitán, Chis.</h3><p>ETJ para cambio de uso de suelo forestal.</p></li>
+        <li class="pitem" data-node="valle"><h3>Valle Nacional, Oax.</h3><p>MIA para extracción de materiales pétreos.</p></li>
+        <li class="pitem" data-node="culiacan"><h3>Culiacán–Mazatlán, Sin.</h3><p>MIA regional de la línea de transmisión (CFE, 2022–2023).</p></li>
+        <li class="pitem" data-node="acatlan"><h3>Acatlán de Juárez, Jal.</h3><p>Concesión de pozos y descarga de aguas residuales de nave industrial (2023).</p></li>
+        <li class="pitem" data-node="halacho"><h3>Halachó, Yuc.</h3><p>Reforestación del Tramo 3 del Tren Maya (2024).</p></li>
+        <li class="pitem" data-node="saltillo"><h3>Saltillo–Nuevo Laredo</h3><p>ETJ y modificación de MIA del tramo férreo (2026).</p></li>
+        <li class="pitem" data-node="cdmx"><h3>Ciudad de México</h3><p>Trámite RAMIR de residuos sólidos urbanos (2026).</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARCO LEGAL ============ -->
+<section class="sec sec--paper" id="marco" aria-labelledby="t-marco">
+  <div class="wrap">
+    <p class="label reveal"><b>08</b> / MARCO LEGAL</p>
+    <h2 id="t-marco" class="h2 reveal">Dominamos el marco legal <em>que decide su proyecto.</em></h2>
+  </div>
+  <div class="escena" id="escena">
+    <div class="orbita" id="orbita">
+      <ul class="anillo" id="anillo">
+        <li class="ley" style="--i:0"><span class="ley__n" aria-hidden="true">I</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 4 V26 M8 8 H24 M8 8 L4 18 H12 Z M24 8 L20 18 H28 Z M10 28 H22"/></svg><p>Ley General del Equilibrio Ecológico y la Protección al Ambiente y sus reglamentos</p></li>
+        <li class="ley" style="--i:1"><span class="ley__n" aria-hidden="true">II</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 C24 10 26 16 16 22 C6 16 8 10 16 3 Z M16 22 V29"/></svg><p>Ley General de Desarrollo Forestal Sustentable y su reglamento</p></li>
+        <li class="ley" style="--i:2"><span class="ley__n" aria-hidden="true">III</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24 C6 14 12 8 22 8 C26 8 28 10 28 10 C28 20 22 26 12 26 C9 26 6 24 6 24 Z M6 26 L16 16"/></svg><p>Ley General de Vida Silvestre y su reglamento</p></li>
+        <li class="ley" style="--i:3"><span class="ley__n" aria-hidden="true">IV</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 H20 L26 10 V28 H8 Z M20 4 V10 H26 M12 16 H22 M12 21 H22"/></svg><p>Normas Oficiales Mexicanas en materia ambiental</p></li>
+        <li class="ley" style="--i:4"><span class="ley__n" aria-hidden="true">V</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4 C22 12 25 17 25 20 A9 9 0 0 1 7 20 C7 17 10 12 16 4 Z"/></svg><p>Ley de Aguas Nacionales</p></li>
+        <li class="ley" style="--i:5"><span class="ley__n" aria-hidden="true">VI</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 H26 M12 9 V5 H20 V9 M8 9 L10 28 H22 L24 9"/></svg><p>Ley General para la Prevención y Gestión Integral de los Residuos</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="garantia">
+    <div class="wrap garantia__in">
+      <svg class="garantia__sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="gsP" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><g class="garantia__spin"><text font-family="JetBrains Mono, monospace" font-size="9.5" fill="#EEF3E6" letter-spacing="2"><textPath href="#gsP" textLength="272" lengthAdjust="spacing">APROBADO · PUBLICADO · DOF ·</textPath></text></g><circle cx="60" cy="60" r="30" fill="none" stroke="#F2B07F" stroke-width="2"/><path d="M46 61 L56 71 L75 50" fill="none" stroke="#F2B07F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="garantia__t">Nuestros trabajos han sido aceptados y aprobados por SEMARNAT y CONAGUA y publicados en el Diario Oficial de la Federación para autorizar obras.</p>
+      <a class="btn btn--coral btn--lg" href="#contacto" data-magnetic>Quiero un expediente que sí se apruebe <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EL AJOLOTE ============ -->
+<section class="sec sec--ajolote" id="ajolote" aria-labelledby="t-ajo">
+  <div class="hojas" aria-hidden="true">
+    <svg class="hoja" style="--x:6%;--hd:0s;--hs:13s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#E1823F"/></svg>
+    <svg class="hoja" style="--x:18%;--hd:-4s;--hs:16s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#F2B07F"/></svg>
+    <svg class="hoja" style="--x:30%;--hd:-8s;--hs:12s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#E1823F"/></svg>
+    <svg class="hoja" style="--x:44%;--hd:-2s;--hs:17s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#6DB33F"/></svg>
+    <svg class="hoja" style="--x:58%;--hd:-10s;--hs:14s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#F2B07F"/></svg>
+    <svg class="hoja" style="--x:72%;--hd:-6s;--hs:15s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#E1823F"/></svg>
+    <svg class="hoja" style="--x:84%;--hd:-12s;--hs:18s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#6DB33F"/></svg>
+    <svg class="hoja" style="--x:94%;--hd:-3s;--hs:13.5s" viewBox="0 0 24 24"><path d="M12 2 C19 8 20 14 12 22 C4 14 5 8 12 2 Z" fill="#F2B07F"/></svg>
+  </div>
+  <div class="wrap ajo">
+    <div class="ajo__logo" data-speed="-0.06">
+      <div class="ajo__halo" aria-hidden="true"></div>
+      <img id="ajoImg" src="assets/logo.png" alt="Ajolote rosa, la insignia de CIAJEM, sobre una balanza dentro de un anillo verde" width="474" height="474" loading="lazy" decoding="async">
+    </div>
+    <div class="ajo__txt">
+      <p class="label reveal"><b>09</b> / NUESTRA INSIGNIA</p>
+      <h2 id="t-ajo" class="h2 reveal">El ajolote nos recuerda algo: <em>lo que se cuida, se regenera.</em></h2>
+      <p class="lead reveal">Es nuestra mascota y nuestro compromiso. Detrás de cada autorización hay un ecosistema que debe seguir vivo.</p>
+      <ul class="princ">
+        <li class="reveal" style="--d:0s"><svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 42 V20"/><path pathLength="1" d="M24 28 C14 28 10 20 10 12 C18 12 24 18 24 28 Z"/><path pathLength="1" d="M24 22 C24 14 30 8 38 8 C38 16 32 22 24 22 Z"/></svg><h3>Restaurar</h3><p>Biorremediación, reforestación y rescate de flora y fauna.</p></li>
+        <li class="reveal" style="--d:.12s"><svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M24 6 L40 12 V24 C40 33 33 39 24 42 C15 39 8 33 8 24 V12 Z"/><path pathLength="1" d="M17 24 L22 29 L31 18"/></svg><h3>Cumplir</h3><p>Cada norma, cada requisito, cada plazo.</p></li>
+        <li class="reveal" style="--d:.24s"><svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="16"/><circle pathLength="1" cx="24" cy="24" r="6"/><path pathLength="1" d="M24 4 V10 M24 38 V44 M4 24 H10 M38 24 H44"/></svg><h3>Prevenir</h3><p>Medidas de mitigación y pasos de fauna desde el primer estudio.</p></li>
+      </ul>
+      <a class="btn btn--green reveal" href="#contacto" data-magnetic>Cuidemos mi proyecto desde hoy <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="sec sec--dark sec--contacto" id="contacto" aria-labelledby="t-cont">
+  <canvas class="cont__cv" id="contCv" aria-hidden="true"></canvas>
+  <div class="wrap cont">
+    <div class="cont__info">
+      <p class="label label--light reveal"><b>10</b> / CONTACTO</p>
+      <h2 id="t-cont" class="h2 h2--light reveal">Cuéntenos su proyecto. <em>Le decimos por dónde empezar.</em></h2>
+      <p class="lead lead--light reveal">Un mensaje basta. Lo revisamos con nuestro equipo técnico y jurídico y le respondemos por WhatsApp.</p>
+      <ul class="cards">
+        <li class="gcard reveal"><span class="mono">OFICINA</span><address>Eje Central 486, Nonoalco Tlatelolco, Edif. Xicoténcatl, oficina 5, Ciudad de México</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Eje+Central+486+Nonoalco+Tlatelolco+Ciudad+de+Mexico" target="_blank" rel="noopener">Cómo llegar →</a></li>
+        <li class="gcard reveal"><span class="mono">TELÉFONOS</span><a href="tel:+525551544338">55 5154 4338</a><a href="tel:+525527149255">55 2714 9255</a></li>
+        <li class="gcard reveal"><span class="mono">CORREO</span><a href="mailto:ciajem.consultora@gmail.com">ciajem.consultora@gmail.com</a></li>
+        <li class="gcard reveal"><span class="mono">REDES</span><a href="https://www.facebook.com/CIAJEMconsultoria" target="_blank" rel="noopener">Facebook · CIAJEMconsultoria</a></li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="form" novalidate aria-label="Formulario de contacto por WhatsApp">
+      <div class="field">
+        <input type="text" id="f-nombre" name="nombre" placeholder=" " autocomplete="name" required aria-describedby="e-nombre">
+        <label for="f-nombre">Nombre *</label>
+        <p class="err" id="e-nombre" role="alert"></p>
+      </div>
+      <div class="field">
+        <input type="text" id="f-empresa" name="empresa" placeholder=" " autocomplete="organization">
+        <label for="f-empresa">Empresa o proyecto</label>
+      </div>
+      <div class="field">
+        <input type="tel" id="f-tel" name="telefono" placeholder=" " autocomplete="tel" inputmode="tel" aria-describedby="e-tel">
+        <label for="f-tel">Teléfono</label>
+        <p class="err" id="e-tel" role="alert"></p>
+      </div>
+      <div class="field field--select">
+        <select id="f-tramite" name="tramite">
+          <option>Impacto ambiental (MIA)</option><option>Cambio de uso de suelo</option><option>Emisiones a la atmósfera</option><option>Residuos</option><option>Agua y concesiones</option><option>Derecho de vía</option><option>Defensa legal</option><option>Proyecto ejecutivo</option><option>Gestoría</option><option selected>Aún no lo sé</option>
+        </select>
+        <label for="f-tramite">Tipo de trámite</label>
+      </div>
+      <div class="field">
+        <input type="text" id="f-ubic" name="ubicacion" placeholder=" " autocomplete="address-level1">
+        <label for="f-ubic">Ubicación del proyecto (estado o municipio)</label>
+      </div>
+      <div class="field">
+        <textarea id="f-msg" name="mensaje" rows="4" placeholder=" "></textarea>
+        <label for="f-msg">Mensaje</label>
+      </div>
+      <button class="btn btn--coral btn--lg btn--block" type="submit" id="formBtn" data-magnetic>Enviar mi proyecto por WhatsApp <span class="arr" aria-hidden="true">→</span></button>
+      <p class="form__note" id="formNote">Se abrirá WhatsApp con su mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIE ============ -->
+<footer class="foot" aria-label="Pie de página">
+  <div class="foot__word" id="footWord" aria-hidden="true">
+    <span class="fl" style="--i:0;--n:6"><span>C</span></span><span class="fl" style="--i:1;--n:6"><span>I</span></span><span class="fl" style="--i:2;--n:6"><span>A</span></span><span class="fl" style="--i:3;--n:6"><span>J</span></span><span class="fl" style="--i:4;--n:6"><span>E</span></span><span class="fl" style="--i:5;--n:6"><span>M</span></span>
+  </div>
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <img src="assets/logo-192.png" alt="Logotipo de CIAJEM" width="56" height="56" loading="lazy">
+      <p>Consultoría de Impacto Ambiental, Jurídica Especializada Mundial.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Pie">
+      <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a><a href="#presencia">Presencia</a><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="foot__contact">
+      <a href="tel:+525551544338">55 5154 4338</a>
+      <a href="tel:+525527149255">55 2714 9255</a>
+      <a href="mailto:ciajem.consultora@gmail.com">ciajem.consultora@gmail.com</a>
+      <a href="https://www.facebook.com/CIAJEMconsultoria" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <a class="up" href="#inicio" id="up"><span aria-hidden="true">↑</span> Volver arriba</a>
+  </div>
+  <p class="foot__copy wrap">© 2026 CIAJEM S.A. de C.V. Consultoría de Impacto Ambiental, Jurídica Especializada Mundial</p>
+</footer>
+
+<!-- ============ WHATSAPP FLOTANTE ============ -->
+<div class="wa" id="wa" hidden>
+  <p class="wa__bubble" id="waBubble" role="status">¿Hablamos de su proyecto?</p>
+  <a class="wa__btn" id="waBtn" href="#contacto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a CIAJEM">
+    <span class="wa__pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16.02 3C8.84 3 3 8.84 3 16.02c0 2.3.6 4.54 1.74 6.52L3 29l6.62-1.7a13 13 0 0 0 6.4 1.64h.01C23.2 28.94 29 23.1 29 15.93 29 12.46 27.65 9.2 25.2 6.76A12.9 12.9 0 0 0 16.02 3zm0 23.7h-.01a10.7 10.7 0 0 1-5.45-1.5l-.39-.23-3.93 1.01 1.05-3.83-.25-.4a10.7 10.7 0 1 1 8.98 4.95zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.72.16-.2.32-.83 1.05-1.02 1.26-.19.22-.37.24-.7.08-.32-.16-1.36-.5-2.58-1.6a9.6 9.6 0 0 1-1.78-2.2c-.19-.32 0-.5.14-.66.14-.14.32-.37.48-.56.16-.19.2-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-1-2.37-.25-.6-.52-.52-.72-.53h-.6c-.2 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.67s1.15 3.1 1.3 3.32c.16.2 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.2-.62-.37z"/></svg>
+  </a>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
