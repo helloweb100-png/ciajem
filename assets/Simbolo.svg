@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800"><title>CIAJEM · Símbolo auxiliar</title>
+<circle cx="200" cy="200" r="199" fill="#102F22"/>
+<path fill="#FAF4E8" d="M236 94C266 60 330 77 342 115Q350 151 280 144Q262 144 263 162L274 182Q257 183 247 166L240 146Q142 145 105 215Q69 316 215 359C56 362 9 223 103 145Q143 108 236 94"/>
+<circle cx="309" cy="110" r="7" fill="#102F22"/>
+<path fill="#C44B4D" d="M238 89Q213 40 152 36Q183 72 238 89M215 90Q165 51 109 70Q145 100 215 90M165 100Q111 83 67 117Q118 124 165 100"/>
+<path d="M102 187l36-36 15 15 27-27-12-12-13 13" stroke="#102F22" stroke-width="9" fill="none"/>
+<path fill="#E7B75C" d="M128 231Q224 112 335 231Q229 171 128 231"/>
+<g stroke="#FAF4E8" stroke-width="9" stroke-linejoin="round" fill="none"><path d="M230 199V307M196 307H264M150 221L121 273H179ZM308 221L279 273H337Z"/></g>
+<path fill="#FAF4E8" d="M116 273A34 25 0 0 0 184 273M274 273A34 25 0 0 0 342 273"/></svg>
