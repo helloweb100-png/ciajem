@@ -6,6 +6,8 @@
 
 /* Número de WhatsApp (10 dígitos, sin +52). */
 const WHATSAPP_NUMERO = "5551544338";
+/* Correo que recibe una copia de cada mensaje del formulario (vía FormSubmit, sin servidor propio). */
+const CORREO_COPIA = "ciajemconsultora@gmail.com";
 
 (function () {
   'use strict';
@@ -113,6 +115,18 @@ const WHATSAPP_NUMERO = "5551544338";
     $('#dialogTitle').textContent = data.title;
     $('#dialogDescription').textContent = data.description;
     $('#dialogTag').textContent = 'CIAJEM / ' + data.tag;
+    /* Especie: nombre común (si la tarjeta lo trae) y nombre científico en cursiva. */
+    const especie = $('#dialogSpecies');
+    especie.textContent = '';
+    if (data.scientific) {
+      if (data.common) especie.appendChild(document.createTextNode(data.common + ' · '));
+      const sci = document.createElement('em');
+      sci.textContent = data.scientific;
+      especie.appendChild(sci);
+      especie.hidden = false;
+    } else {
+      especie.hidden = true;
+    }
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
   }));
   closeBtn.addEventListener('click', () => dialog.close());
@@ -152,6 +166,28 @@ const WHATSAPP_NUMERO = "5551544338";
     const a = document.createElement('a');
     a.href = url; a.target = '_blank'; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+
+    /* Copia por correo: se manda en segundo plano; si falla, el WhatsApp ya se abrió y el cliente no lo nota. */
+    if (CORREO_COPIA) {
+      try {
+        fetch('https://formsubmit.co/ajax/' + CORREO_COPIA, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'Nuevo mensaje desde la página de CIAJEM',
+            _template: 'table',
+            _captcha: 'false',
+            Nombre: limpio(d.get('nombre')),
+            email: limpio(d.get('email')),
+            Teléfono: tel || 'No indicó',
+            'Ubicación del proyecto': ubic || 'No indicó',
+            'Servicio de interés': limpio(d.get('servicio')),
+            Mensaje: limpio(d.get('mensaje'))
+          }),
+          keepalive: true
+        }).catch(function () {});
+      } catch (err) { /* sin conexión: el mensaje de WhatsApp ya salió */ }
+    }
   });
   form.addEventListener('input', () => { statusEl.textContent = ''; });
 

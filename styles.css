@@ -166,6 +166,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .project-info{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:20px 0}
 .project-info h3{font-family:"Liberation Sans",sans-serif;letter-spacing:-.04em;font-size:22px;font-weight:700;margin:0 0 7px}
 .project-info p{color:var(--grafito);font-size:12px;margin:0}
+.project-info .species{font-size:13px;line-height:1.5}
+.project-info .species em,.modal-content .species em{font-family:'Liberation Serif',Georgia,serif;font-style:italic;font-size:1.12em;color:var(--bronce)}
 .round-link{flex:0 0 43px;height:43px;border:1px solid #a8b9a9;border-radius:50%;display:grid;place-items:center;font-size:23px;background:transparent;color:var(--ink);transition:background .25s,color .25s,transform .25s}
 .project:hover .round-link{background:var(--ink);color:white;transform:rotate(45deg)}
 .project-hit{display:block;width:100%;text-align:left;border:0;background:transparent;padding:0;color:inherit}
@@ -281,11 +283,12 @@ dialog{border:none;padding:0;width:min(720px,calc(100% - 35px));max-height:90vh;
 dialog::backdrop{background:#07140de3;backdrop-filter:blur(8px)}
 .modal-close{position:absolute;right:14px;top:14px;background:#e7b75c;color:#173525;width:44px;height:44px;border:0;font-size:25px;z-index:2}
 .modal-image{background:#365949}
-.modal-image img{width:100%;height:auto;max-height:52vh;object-fit:cover}
+.modal-image img{width:100%;height:auto;max-height:58vh;object-fit:contain}
 .modal-content{padding:32px 36px 38px}
 .modal-tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#5f7b65}
 .modal-content h2{font-size:36px;margin:14px 0}
 .modal-content p{line-height:1.85;color:var(--grafito);margin:0}
+.modal-content .species{margin:-4px 0 14px;font-size:17px;line-height:1.5}
 
 @keyframes fall{to{transform:translateY(95px)}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
